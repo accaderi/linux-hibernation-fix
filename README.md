@@ -63,7 +63,7 @@ working, self-adjusting hibernation.
 | Disk | 1 TB NVMe SSD (Micron 2400), dual boot with Windows |
 | Swap | 20 GB swap partition on that SSD, plus Fedora's default 8 GB zram |
 | Wi-Fi | MediaTek MT7921K (RZ608), Wi-Fi 6E |
-| System | Fedora 44 KDE Plasma 6.7 (Wayland), kernel 7.2.9; since 2026-11-27 7.3.6, systemd 259, ext4 root, SELinux enforcing |
+| System | Fedora 44 KDE Plasma 6.7 (Wayland), kernel 7.2.9, systemd 259, ext4 root, SELinux enforcing |
 | NVIDIA driver | 615.71.09 *open* kernel modules (RPM Fusion `akmod-nvidia`); since 2026-11-26 620.73.04 |
 | Secure Boot | off |
 
@@ -78,10 +78,11 @@ off. Before the power-button fix, 5 of 5 power-button hibernations failed; see
 **After the update of 2026-11-25** (kernel 7.3.4, NVIDIA 620.70.06)
 hibernation broke: with NVIDIA 620.70 it hung while putting the devices to
 sleep, with 620.73.04 it went into hibernation but hung at every resume on
-kernel 7.3.4. Kernel 7.2.9 with NVIDIA 620.73.04 works again, and so does
-kernel 7.3.6 (2026-11-27: `calibrate` and a real hibernation passed; it is
-now the one that starts, 7.2.9 is kept as a fallback, 7.3.4 removed). How
-this was found, and how to try each new kernel safely:
+kernel 7.3.4. Kernel 7.2.9 with NVIDIA 620.73.04 works again. Kernel 7.3.6
+passed `calibrate` and one real hibernation after 80 s powered off
+(2026-11-27), then hung while resuming after almost two days powered off; it
+is installed but not used, 7.2.9 starts. How this was found, and how to try
+each new kernel safely:
 [After a kernel or driver update](#after-a-kernel-or-driver-update).
 
 **Not tested:** other RAM sizes, swap files (only a swap partition), btrfs,
@@ -665,18 +666,21 @@ not push the working one out. Each kernel takes about 210 MB of `/boot`;
    Shift or press Esc while starting if the menu is hidden).
 2. `sudo hibernate-prepare calibrate`: a whole hibernation that restores at
    once instead of powering off.
-3. One real hibernation from the start menu. When powering on, **choose the
-   same new kernel again**: an image is resumed only by the kernel that wrote
-   it; another kernel ignores it and starts fresh.
-4. Both worked: make it the one that starts,
+3. Real hibernations from the start menu: one right away, and at least one
+   left powered off for some hours (overnight). When powering on, **choose
+   the same new kernel again**: an image is resumed only by the kernel that
+   wrote it; another kernel ignores it and starts fresh.
+4. All worked: make it the one that starts,
    `sudo grubby --set-default /boot/vmlinuz-<version>`.
-   One of them hung: long-press the power button, start the old kernel
+   One hung: long-press the power button, start the old kernel
    (nothing changed there), and wait for the next kernel.
 
 Step 3 matters: on 2026-11-26 `calibrate` passed on kernel 7.3.4, but every
 real hibernation hung while resuming. `calibrate` does not power off, so the
-graphics cards never start cold. The next kernel, 7.3.6, passed both steps
-on 2026-11-27 and became the one that starts.
+graphics cards never start cold. And one quick real hibernation is not
+enough either: kernel 7.3.6 resumed after 80 s powered off (2026-11-27),
+then hung after almost two days powered off. Only a kernel that passed a
+long power-off becomes the one that starts.
 
 With [plasma-reopen-windows](https://github.com/accaderi/plasma-reopen-windows)
 installed, a notification at login says when a new kernel is available
