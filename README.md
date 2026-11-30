@@ -567,8 +567,22 @@ cat /var/lib/hibernate-prepare/history   # date, image MiB, needed MiB, ok/faile
 
 ## Settings
 
-`/etc/hibernate-prepare.conf` (uncomment to change; the file explains every
-setting, with its values and when to change it):
+`/etc/hibernate-prepare.conf`. The file explains every setting, with its
+values and when to change it. The defaults fit most computers: the script
+measures your machine and adjusts by itself.
+
+**To change one:**
+
+1. `sudo nano /etc/hibernate-prepare.conf` (or any editor run as root, for
+   example `kate /etc/hibernate-prepare.conf`, which asks for the password
+   when saving).
+2. Find the line `#NAME=default`, remove the `#`, and set your value, for
+   example `PROGRESS=0`.
+3. Save. It applies from the next hibernation; nothing needs restarting.
+4. `sudo hibernate-prepare status` shows the numbers in use.
+
+To go back to a default, put the `#` back. Running `sudo bash install.sh`
+again (after a `git pull`) keeps your values.
 
 | Setting | Default | Meaning |
 |---|---|---|
