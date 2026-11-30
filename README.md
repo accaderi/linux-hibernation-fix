@@ -1,19 +1,21 @@
-# Hibernation on the MSI Bravo 15 C7VF with Fedora (KDE)
+# Reliable hibernation on Linux (zram, NVIDIA, AMD, KDE)
 
 Make **Hibernate** work like on Windows: save everything that is open, power
 off completely, and after power-on continue exactly where you left off. That
 includes every app, window and tab.
 
-Out of the box on this laptop, Hibernate in the Fedora KDE menu either looks
-like a log-out, or the screens go black with the orange LED on and you have to
-hold the power button. This repo fixes that, from a stock Fedora install to a
-working, self-adjusting hibernation.
+Out of the box, Hibernate often either looks like a log-out (the image did
+not fit, or zram swallowed it), or the screens go black, the power light stays
+on and you have to hold the power button (a graphics driver hung). This repo
+fixes that, from a stock install to a working, self-adjusting hibernation, and
+explains why each step is needed.
 
-> **Scope:** made for and tested on **one** MSI Bravo 15 C7VF with the exact
-> specification below. Laptops with a similar setup (AMD built-in graphics +
-> NVIDIA, Fedora's zram, KDE) often have the same problems, so the explanations
-> and the script may help there too. The script measures and adapts to the
-> machine it runs on, but nobody has confirmed it on other hardware yet.
+> **Tested on:** Fedora 44 KDE Plasma on an MSI Bravo 15 C7VF (AMD built-in
+> graphics + NVIDIA RTX 4060), full details in [Tested on](#tested-on). The
+> script itself works on any distribution with systemd: it measures the
+> machine it runs on and adapts. For Ubuntu, Debian and Arch the preparation
+> differs; see [On other distributions](#on-other-distributions) (a guide, not
+> tested there yet). Reports from other computers and distributions are welcome.
 
 ### Files in this repo
 
@@ -373,8 +375,8 @@ Not tested anywhere but Fedora, so treat this as a guide:
 ## Install
 
 ```bash
-git clone https://github.com/accaderi/msi-bravo15-c7vf-fedora-hibernation-fix.git
-cd msi-bravo15-c7vf-fedora-hibernation-fix
+git clone https://github.com/accaderi/linux-hibernation-fix.git
+cd linux-hibernation-fix
 sudo bash install.sh
 ```
 
