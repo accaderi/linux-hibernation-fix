@@ -55,6 +55,7 @@ explains why each step is needed.
 
 ## Tested on
 
+| Component | Details |
 |---|---|
 | Laptop | MSI Bravo 15 C7VF, BIOS E158NAMS.115 |
 | CPU | AMD Ryzen 7 7735HS (8 cores) |
